@@ -1,14 +1,14 @@
 # LiveScale
 
-\<p align="center">
+<p align="center">
 &#x20; \<img src="[https://img.shields.io/badge/LiveScale-Video%20Streaming-0DCAF0?style=for-the-badge&logo=youtube&logoColor=white](https://img.shields.io/badge/LiveScale-Video%20Streaming-0DCAF0?style=for-the-badge\&logo=youtube\&logoColor=white)" alt="LiveScale" />
 &#x20; \<img src="[https://img.shields.io/badge/Backend-Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white](https://img.shields.io/badge/Backend-Node.js-339933?style=for-the-badge\&logo=nodedotjs\&logoColor=white)" alt="Node.js" />
 &#x20; \<img src="[https://img.shields.io/badge/Cloud-AWS-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white](https://img.shields.io/badge/Cloud-AWS-FF9900?style=for-the-badge\&logo=amazonaws\&logoColor=white)" alt="AWS" />
-\</p>
+</p>
 
-\<p align="center">
+<p align="center">
 &#x20; \<b>A scalable Video-on-Demand backend built for video uploading, processing, storage, and adaptive streaming.\</b>
-\</p>
+</p>
 
 \<p align="center">
 &#x20; Designed to explore the engineering behind modern video platforms — from multipart uploads and asynchronous transcoding to HLS delivery and cloud infrastructure.
@@ -107,9 +107,9 @@ flowchart TD
 | Web Server         | Nginx          |
 | Process Management | PM2            |
 
-\<p align="center">
+<p align="center">
 &#x20; \<img src="[https://skillicons.dev/icons?i=nodejs,express,mongodb,redis,docker,aws,nginx,linux&theme=dark](https://skillicons.dev/icons?i=nodejs,express,mongodb,redis,docker,aws,nginx,linux\&theme=dark)" alt="LiveScale technology stack" />
-\</p>
+</p>
 
 ---
 
@@ -171,6 +171,6 @@ Working on LiveScale has helped me explore:
 
 Backend-focused software developer interested in scalable systems, distributed infrastructure, and cloud engineering.
 
-\<p align="left">   \<a href="[https://github.com/adityayadav176](https://github.com/adityayadav176)">     \<img src="[https://img.shields.io/badge/GitHub-Aditya%20Yadav-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-Aditya%20Yadav-181717?style=for-the-badge\&logo=github)" alt="GitHub" />   \</a>   \<a href="[https://www.linkedin.com/in/aditya-yadav-431675370/](https://www.linkedin.com/in/aditya-yadav-431675370/)">     \<img src="[https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge\&logo=linkedin)" alt="LinkedIn" />   \</a> \</p>
+<p align="left">   \<a href="[https://github.com/adityayadav176](https://github.com/adityayadav176)">     \<img src="[https://img.shields.io/badge/GitHub-Aditya%20Yadav-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-Aditya%20Yadav-181717?style=for-the-badge\&logo=github)" alt="GitHub" />   \</a>   \<a href="[https://www.linkedin.com/in/aditya-yadav-431675370/](https://www.linkedin.com/in/aditya-yadav-431675370/)">     \<img src="[https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge\&logo=linkedin)" alt="LinkedIn" />   \</a> \</p>
 
-\<p align="center">   \<i>Building the infrastructure behind video experiences.\</i> \</p>
+<p align="center">   \<i>Building the infrastructure behind video experiences.\</i> \</p>
