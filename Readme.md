@@ -1,14 +1,14 @@
 # LiveScale
 
-\<p align="center">
+<p align="center">
 &#x20; \<img src="[https://img.shields.io/badge/LiveScale-Video%20Streaming-0DCAF0?style=for-the-badge&logo=youtube&logoColor=white](https://img.shields.io/badge/LiveScale-Video%20Streaming-0DCAF0?style=for-the-badge\&logo=youtube\&logoColor=white)" alt="LiveScale" />
 &#x20; \<img src="[https://img.shields.io/badge/Backend-Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white](https://img.shields.io/badge/Backend-Node.js-339933?style=for-the-badge\&logo=nodedotjs\&logoColor=white)" alt="Node.js" />
 &#x20; \<img src="[https://img.shields.io/badge/Cloud-AWS-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white](https://img.shields.io/badge/Cloud-AWS-FF9900?style=for-the-badge\&logo=amazonaws\&logoColor=white)" alt="AWS" />
-\</p>
+</p>
 
-\<p align="center">
+<p align="center">
 &#x20; \<b>A Video-on-Demand backend built for large video uploads, asynchronous processing, and adaptive streaming.\</b>
-\</p>
+</p>
 
 \<p align="center">
 &#x20; Exploring the engineering behind modern video platforms — from multipart uploads and FFmpeg transcoding to HLS delivery and cloud infrastructure.
