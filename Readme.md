@@ -1,230 +1,536 @@
+
 # LiveScale
 
 <p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/LiveScale-Video%20Streaming-0DCAF0?style=for-the-badge&logo=youtube&logoColor=white](https://img.shields.io/badge/LiveScale-Video%20Streaming-0DCAF0?style=for-the-badge\&logo=youtube\&logoColor=white)" alt="LiveScale" />
-&#x20; \<img src="[https://img.shields.io/badge/Backend-Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white](https://img.shields.io/badge/Backend-Node.js-339933?style=for-the-badge\&logo=nodedotjs\&logoColor=white)" alt="Node.js" />
-&#x20; \<img src="[https://img.shields.io/badge/Cloud-AWS-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white](https://img.shields.io/badge/Cloud-AWS-FF9900?style=for-the-badge\&logo=amazonaws\&logoColor=white)" alt="AWS" />
+  <img src="https://img.shields.io/badge/LiveScale-Video%20Streaming-0DCAF0?style=for-the-badge&logo=youtube&logoColor=white" alt="LiveScale" />
+  <img src="https://img.shields.io/badge/Node.js-Backend-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/AWS-Cloud%20Infrastructure-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white" alt="AWS" />
+  <img src="https://img.shields.io/badge/FFmpeg-Video%20Processing-007808?style=for-the-badge&logo=ffmpeg&logoColor=white" alt="FFmpeg" />
 </p>
 
 <p align="center">
-&#x20; \<b>A Video-on-Demand backend built for large video uploads, asynchronous processing, and adaptive streaming.\</b>
+  <b>A Video-on-Demand platform focused on large video uploads, asynchronous processing, and adaptive streaming.</b>
 </p>
 
-\<p align="center">
-&#x20; Exploring the engineering behind modern video platforms — from multipart uploads and FFmpeg transcoding to HLS delivery and cloud infrastructure.
-\</p>
+<p align="center">
+  Exploring the engineering behind modern video platforms — from multipart uploads and FFmpeg transcoding to HLS delivery and cloud infrastructure.
+</p>
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Node.js-Backend-339933?logo=node.js&logoColor=white](https://img.shields.io/badge/Node.js-Backend-339933?logo=node.js\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/AWS-Cloud%20Infrastructure-FF9900?logo=amazonaws&logoColor=white](https://img.shields.io/badge/AWS-Cloud%20Infrastructure-FF9900?logo=amazonaws\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/FFmpeg-Video%20Processing-007808?logo=ffmpeg&logoColor=white](https://img.shields.io/badge/FFmpeg-Video%20Processing-007808?logo=ffmpeg\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/HLS-Adaptive%20Streaming-blue](https://img.shields.io/badge/HLS-Adaptive%20Streaming-blue)" />
-\</p>
+<p align="center">
+  <a href="https://github.com/adityayadav176">
+    <img src="https://img.shields.io/badge/GitHub-Aditya%20Yadav-181717?style=flat&logo=github" alt="GitHub" />
+  </a>
+  <img src="https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=flat&logo=javascript&logoColor=black" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/Video-HLS-blue?style=flat" alt="HLS" />
+  <img src="https://img.shields.io/badge/Cloud-AWS-orange?style=flat&logo=amazonaws" alt="AWS" />
+</p>
+
+---
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Visual Preview](#visual-preview)
+- [System Architecture](#system-architecture)
+- [Core Features](#core-features)
+- [Video Upload Architecture](#video-upload-architecture)
+- [Video Processing Workflow](#video-processing-workflow)
+- [Adaptive Streaming](#adaptive-streaming)
+- [Video Preview Generation](#video-preview-generation)
+- [Technology Stack](#technology-stack)
+- [Infrastructure and Deployment](#infrastructure-and-deployment)
+- [Project Structure](#project-structure)
+- [Engineering Highlights](#engineering-highlights)
+- [Future Improvements](#future-improvements)
+- [Learning Outcomes](#learning-outcomes)
+- [Author](#author)
 
 ---
 
 ## Overview
 
-**LiveScale** is a backend-focused Video-on-Demand (VOD) platform designed around the video upload, processing, storage, and delivery pipeline.
+**LiveScale** is a backend-focused Video-on-Demand (VOD) platform designed around the complete video upload, processing, storage, and delivery pipeline.
 
-The system uses multipart uploads to transfer large video files, FFmpeg to transcode videos into multiple resolutions, and HTTP Live Streaming (HLS) to prepare content for adaptive playback.
+The platform uses multipart uploads to transfer large video files, FFmpeg to process and transcode videos into multiple resolutions, and HTTP Live Streaming (HLS) to prepare content for adaptive playback.
 
 It combines asynchronous background jobs, cloud object storage, caching, and CDN delivery to explore the backend infrastructure behind modern video streaming platforms.
 
+The primary focus of LiveScale is to understand and implement the engineering challenges involved in building media-intensive backend systems.
+
 ## Visual Preview
 
-\<p align="center">
-&#x20; \<img src="[https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=1200&q=85](https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format\&fit=crop\&w=1200\&q=85)" width="100%" alt="Video production and streaming illustration" />
-\</p>
+<p align="center">
+  <img src="https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=1200&q=85" width="100%" alt="Video production and streaming" />
+</p>
 
-\<p align="center">
-&#x20; \<i>Illustrative visual representing the video processing and streaming domain.\</i>
-\</p>
+<p align="center">
+  <i>Illustrative image representing the video streaming and processing domain.</i>
+</p>
 
-## Architecture
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=nodejs,express,mongodb,redis,docker,aws,nginx,linux&theme=dark" alt="LiveScale technology stack" />
+</p>
 
-The following diagram represents the main processing pipeline.
+---
+
+## System Architecture
+
+The following diagram illustrates the main components involved in the LiveScale video processing pipeline.
 
 ```mermaid
-flowchart TD
-    A["Client"] --> B["Node.js / Express API"]
+flowchart TB
+    CLIENT["Client Application"]
 
-    B --> C[("MongoDB")]
-    B --> D[("Redis")]
-    B --> E["AWS S3 Multipart Upload"]
+    subgraph BACKEND["Backend Infrastructure"]
+        API["Node.js / Express API"]
+        AUTH["Authentication"]
+        DB[("MongoDB")]
+        REDIS[("Redis Cache")]
+        QUEUE["BullMQ Job Queue"]
+    end
 
-    D --> F["BullMQ Job Queue"]
-    F --> G["FFmpeg Processing"]
+    subgraph STORAGE["Video Storage"]
+        S3UPLOAD["S3 Multipart Upload"]
+        S3PROCESSED[("AWS S3 Processed Videos")]
+    end
 
-    G --> H["HLS Generation"]
-    G --> I["Preview Sprite / VTT"]
+    subgraph PROCESSING["Background Processing"]
+        WORKER["Background Worker"]
+        FFMPEG["FFmpeg"]
+        HLS["HLS Transcoding"]
+        PREVIEW["Sprite and VTT Generation"]
+    end
 
-    H --> J[("AWS S3 Storage")]
-    I --> J
+    subgraph DELIVERY["Content Delivery"]
+        CDN["AWS CloudFront"]
+        PLAYER["Video Playback"]
+    end
 
-    J --> K["CloudFront CDN"]
-    K --> L["Video Playback"]
+    CLIENT --> API
+    API --> AUTH
+    API --> DB
+    API --> REDIS
+    API --> S3UPLOAD
+
+    API --> QUEUE
+    QUEUE --> WORKER
+    WORKER --> FFMPEG
+
+    FFMPEG --> HLS
+    FFMPEG --> PREVIEW
+
+    HLS --> S3PROCESSED
+    PREVIEW --> S3PROCESSED
+
+    S3PROCESSED --> CDN
+    CDN --> PLAYER
+    PLAYER --> CLIENT
 ```
 
-## Key Features
+### Architecture Components
 
-### 1. Video Upload Infrastructure
+| Component | Responsibility |
+|---|---|
+| Node.js | Backend runtime |
+| Express.js | API and request handling |
+| MongoDB | Persistent application data |
+| Redis | Caching and job infrastructure |
+| BullMQ | Background job scheduling |
+| FFmpeg | Video processing and transcoding |
+| AWS S3 | Video and media asset storage |
+| AWS CloudFront | Content delivery |
+| AWS EC2 | Application hosting |
+| Nginx | Reverse proxy |
+| PM2 | Node.js process management |
 
-- Multipart video upload support.
-- Presigned AWS S3 URLs for direct uploads.
-- Supports large video file uploads.
-- Separates file transfer from backend processing.
+---
 
-### 2. Video Processing and Transcoding
+## Core Features
 
-- FFmpeg-powered video processing.
-- HLS generation for adaptive streaming.
-- Multiple output resolutions:
-  - 144p
-  - 240p
-  - 360p
-  - 480p
-  - 720p
+### 1. Multipart Video Uploads
 
-### 3. Background Job Processing
+LiveScale supports multipart uploads for handling large video files.
 
-- Redis-backed job processing with BullMQ.
-- Asynchronous video processing workflows.
-- Separates resource-intensive processing from API request handling.
+- Multipart upload workflow.
+- Presigned AWS S3 URLs.
+- Direct upload of video parts to object storage.
+- Upload completion workflow.
+- Reduced need to transfer large video payloads through the API server.
 
-### 4. Video Preview Generation
+### 2. Video Transcoding with FFmpeg
+
+FFmpeg is used to process uploaded videos and prepare them for streaming.
+
+Supported output resolutions:
+
+- 144p
+- 240p
+- 360p
+- 480p
+- 720p
+
+The transcoding pipeline prepares multiple quality variants for adaptive playback.
+
+### 3. Asynchronous Background Processing
+
+Video transcoding is resource-intensive, so LiveScale uses background job processing.
+
+- Redis-backed job infrastructure.
+- BullMQ job queues.
+- Background video processing.
+- Separation of API requests and processing workloads.
+
+### 4. HLS Adaptive Streaming
+
+LiveScale generates HTTP Live Streaming assets.
+
+- Master playlist generation.
+- Resolution-specific playlists.
+- Segmented video output.
+- Multiple quality variants.
+
+### 5. Video Preview Generation
+
+The platform generates additional assets to support video preview experiences.
 
 - Preview sprite generation.
-- WebVTT (`.vtt`) files for timeline thumbnails.
-- Supports timeline-based video preview experiences.
+- WebVTT (`.vtt`) thumbnail references.
+- Timeline thumbnail support.
 
-### 5. Data and Performance
+### 6. Data and Performance
 
-- MongoDB for application data.
+- MongoDB for persistent application data.
 - Redis integration for caching.
 - Cursor-based pagination.
 - Cache-version-based pagination consistency.
 
-### 6. Cloud Infrastructure
+### 7. Cloud Infrastructure
 
-- AWS S3 for video storage.
+- AWS S3 for media storage.
 - AWS CloudFront for content delivery.
-- EC2-based application deployment.
-- Nginx as a reverse proxy.
-- PM2 for Node.js process management.
+- EC2-based backend deployment.
+- Nginx reverse proxy.
+- PM2 process management.
+
+---
+
+## Video Upload Architecture
+
+The multipart upload process separates large file transfer from the backend's application logic.
+
+```mermaid
+sequenceDiagram
+    participant Client
+    participant API as Express API
+    participant S3 as AWS S3
+
+    Client->>API: Initiate video upload
+    API->>S3: Create multipart upload
+    S3-->>API: Upload ID
+    API-->>Client: Upload ID and presigned URLs
+
+    loop Video Parts
+        Client->>S3: Upload video part
+        S3-->>Client: Part ETag
+    end
+
+    Client->>API: Complete upload with part details
+    API->>S3: Complete multipart upload
+    S3-->>API: Upload completed
+    API-->>Client: Upload confirmation
+```
+
+### Why Multipart Uploads?
+
+Multipart uploads make it possible to divide a large video into smaller parts and upload those parts independently.
+
+This approach helps with:
+
+- Handling large files.
+- Uploading parts independently.
+- Reducing the need to send the entire file through the application server.
+- Building more flexible upload workflows.
 
 ---
 
 ## Video Processing Workflow
 
+After the upload is completed, the video processing pipeline prepares the uploaded media for playback.
+
 ```mermaid
 flowchart TD
-    A["Start Video Upload"] --> B["Create Multipart Upload"]
-    B --> C["Generate Presigned URLs"]
-    C --> D["Upload Video Parts to S3"]
-    D --> E["Complete Multipart Upload"]
-    E --> F["Schedule BullMQ Job"]
-    F --> G["FFmpeg Processing"]
+    A["Video Upload"] --> B["Multipart Upload Completion"]
+    B --> C["Create Processing Job"]
+    C --> D["BullMQ Queue"]
 
-    G --> H["Generate HLS Resolutions"]
-    G --> I["Generate Preview Sprite"]
-    G --> J["Generate VTT File"]
+    D --> E["Background Worker"]
+    E --> F["FFmpeg Processing"]
 
-    H --> K["Store Processed Assets in S3"]
-    I --> K
-    J --> K
+    F --> G["Generate 144p"]
+    F --> H["Generate 240p"]
+    F --> I["Generate 360p"]
+    F --> J["Generate 480p"]
+    F --> K["Generate 720p"]
 
-    K --> L["Deliver Through CloudFront"]
-    L --> M["Video Playback"]
+    F --> L["Generate Preview Sprite"]
+    F --> M["Generate VTT File"]
+
+    G --> N["Store Processed Assets"]
+    H --> N
+    I --> N
+    J --> N
+    K --> N
+    L --> N
+    M --> N
+
+    N --> O["AWS S3"]
+    O --> P["CloudFront CDN"]
+    P --> Q["Video Playback"]
 ```
 
-### Workflow Explanation
+### Processing Steps
 
-1. **Upload Initiation** — The client initiates a multipart upload.
-2. **Direct Upload** — Video chunks are uploaded to AWS S3 using presigned URLs.
+1. **Upload Initiation** — The client starts a multipart upload.
+2. **Direct Upload** — Video parts are uploaded to AWS S3 using presigned URLs.
 3. **Upload Completion** — The multipart upload is completed.
-4. **Job Scheduling** — A background processing job is queued using BullMQ.
-5. **Video Transcoding** — FFmpeg generates multiple HLS resolutions.
-6. **Preview Generation** — Preview sprites and VTT files are generated.
-7. **Cloud Storage** — Processed assets are stored in AWS S3.
-8. **Content Delivery** — CloudFront delivers video assets for playback.
+4. **Job Scheduling** — A background processing job is added to BullMQ.
+5. **Video Processing** — FFmpeg processes the uploaded video.
+6. **HLS Generation** — Multiple resolution variants are generated.
+7. **Preview Generation** — Preview sprites and VTT files are generated.
+8. **Cloud Storage** — Processed media assets are stored in AWS S3.
+9. **Content Delivery** — CloudFront delivers media assets for playback.
+
+---
+
+## Adaptive Streaming
+
+LiveScale uses HLS (HTTP Live Streaming) to prepare videos for adaptive playback.
+
+Instead of delivering one large video file, HLS organizes media into playlists and smaller segments.
+
+### Example HLS Output Structure
+
+```text
+video/
+│
+├── master.m3u8
+│
+├── 144p/
+│   ├── playlist.m3u8
+│   └── segments/
+│       ├── segment_001.ts
+│       ├── segment_002.ts
+│       └── segment_003.ts
+│
+├── 240p/
+│   ├── playlist.m3u8
+│   └── segments/
+│
+├── 360p/
+│   ├── playlist.m3u8
+│   └── segments/
+│
+├── 480p/
+│   ├── playlist.m3u8
+│   └── segments/
+│
+├── 720p/
+│   ├── playlist.m3u8
+│   └── segments/
+│
+├── preview.jpg
+└── preview.vtt
+```
+
+This is an illustrative example of an HLS output structure.
+
+### HLS Playback Flow
+
+```mermaid
+flowchart LR
+    A["Video Player"] --> B["Master Playlist"]
+    B --> C["Select Quality Variant"]
+
+    C --> D["144p"]
+    C --> E["240p"]
+    C --> F["360p"]
+    C --> G["480p"]
+    C --> H["720p"]
+
+    D --> I["Video Segments"]
+    E --> I
+    F --> I
+    G --> I
+    H --> I
+
+    I --> J["Playback"]
+```
+
+The master playlist provides references to the available quality variants. A compatible player can select an appropriate variant based on playback conditions.
+
+---
+
+## Video Preview Generation
+
+LiveScale also generates preview assets for timeline-based video navigation.
+
+### Preview Sprite
+
+A sprite image can contain multiple video thumbnails arranged in a grid.
+
+<p align="center">
+  <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1000&q=85" width="85%" alt="Illustrative film and video thumbnail preview" />
+</p>
+
+### WebVTT Preview References
+
+A WebVTT file can associate playback time ranges with thumbnail coordinates.
+
+Example format:
+
+```vtt
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+preview.jpg#xywh=0,0,160,90
+
+00:00:05.000 --> 00:00:10.000
+preview.jpg#xywh=160,0,160,90
+
+00:00:10.000 --> 00:00:15.000
+preview.jpg#xywh=320,0,160,90
+```
+
+This is an illustrative WebVTT example. Actual thumbnail dimensions and timestamps depend on the generated preview assets.
 
 ---
 
 ## Technology Stack
 
-| Category           | Technologies   |
-| ------------------ | -------------- |
-| Runtime            | Node.js        |
-| Backend            | Express.js     |
-| Database           | MongoDB        |
-| Caching            | Redis          |
-| Background Jobs    | BullMQ         |
-| Video Processing   | FFmpeg         |
-| Streaming          | HLS            |
-| Object Storage     | AWS S3         |
-| CDN                | AWS CloudFront |
-| Compute            | AWS EC2        |
-| Web Server         | Nginx          |
-| Process Management | PM2            |
+| Category | Technologies |
+|---|---|
+| Runtime | Node.js |
+| Backend Framework | Express.js |
+| Language | JavaScript |
+| Database | MongoDB |
+| Caching | Redis |
+| Background Jobs | BullMQ |
+| Video Processing | FFmpeg |
+| Streaming Protocol | HLS |
+| Object Storage | AWS S3 |
+| Content Delivery | AWS CloudFront |
+| Compute | AWS EC2 |
+| Reverse Proxy | Nginx |
+| Process Management | PM2 |
+| Containers | Docker |
 
-\<p align="center">
-&#x20; \<img src="[https://skillicons.dev/icons?i=nodejs,express,mongodb,redis,docker,aws,nginx,linux&theme=dark](https://skillicons.dev/icons?i=nodejs,express,mongodb,redis,docker,aws,nginx,linux\&theme=dark)" alt="LiveScale technology stack" />
-\</p>
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=nodejs,express,mongodb,redis,docker,aws,nginx,linux&theme=dark" alt="Technologies used in LiveScale" />
+</p>
 
 ---
 
-## Example: Adaptive Streaming Structure
+## Infrastructure and Deployment
 
-A processed video can be organized into different quality variants for HLS playback.
+LiveScale uses cloud infrastructure to host the backend and deliver processed media assets.
 
-```text
-video/
-├── master.m3u8
-├── 144p/
-│   ├── playlist.m3u8
-│   └── segments/
-├── 240p/
-│   ├── playlist.m3u8
-│   └── segments/
-├── 360p/
-│   ├── playlist.m3u8
-│   └── segments/
-├── 480p/
-│   ├── playlist.m3u8
-│   └── segments/
-├── 720p/
-│   ├── playlist.m3u8
-│   └── segments/
-├── preview.jpg
-└── preview.vtt
+### Infrastructure Overview
+
+```mermaid
+flowchart TB
+    USER["Client Request"]
+
+    USER --> CDN["CloudFront CDN"]
+    USER --> NGINX["Nginx Reverse Proxy"]
+
+    NGINX --> EC2["AWS EC2 Instance"]
+
+    subgraph SERVER["Application Server"]
+        PM2["PM2"]
+        API["Node.js / Express"]
+        WORKER["Background Worker"]
+    end
+
+    EC2 --> PM2
+    PM2 --> API
+    PM2 --> WORKER
+
+    API --> DB[("MongoDB")]
+    API --> REDIS[("Redis")]
+    WORKER --> REDIS
+    WORKER --> S3[("AWS S3")]
+
+    S3 --> CDN
 ```
 
-This is an illustrative example of an HLS output structure, not a verified copy of the repository's actual generated files.
+### Deployment Components
 
-## Project Goals
+- **AWS EC2:** Hosts the backend application.
+- **Nginx:** Acts as a reverse proxy.
+- **PM2:** Manages Node.js application processes.
+- **Redis:** Supports caching and background job infrastructure.
+- **AWS S3:** Stores uploaded and processed media.
+- **CloudFront:** Delivers media content through a CDN.
 
-LiveScale explores practical backend and infrastructure engineering challenges:
+---
 
-- Handling large media uploads.
-- Designing asynchronous processing pipelines.
-- Managing resource-intensive video transcoding.
-- Building adaptive streaming workflows.
-- Integrating cloud storage and CDN delivery.
-- Improving API performance through caching and pagination.
-- Understanding deployment and production infrastructure.
+## Project Structure
+
+The following is a conceptual overview of the system's main responsibilities, not a verified listing of the repository's exact folders.
+
+```text
+LiveScale/
+│
+├── src/
+│   ├── controllers/
+│   ├── routes/
+│   ├── models/
+│   ├── services/
+│   ├── middleware/
+│   ├── workers/
+│   ├── queues/
+│   ├── config/
+│   └── utils/
+│
+├── uploads/
+├── package.json
+├── package-lock.json
+└── README.md
+```
+
+---
+
+## Engineering Highlights
+
+LiveScale explores several practical backend engineering concepts:
+
+- Large-file upload workflows using multipart uploads.
+- Direct-to-cloud uploads using presigned URLs.
+- Asynchronous job processing with Redis and BullMQ.
+- Resource-intensive media processing with FFmpeg.
+- HLS-based adaptive streaming.
+- Video preview generation using sprites and WebVTT.
+- Cloud object storage and CDN delivery.
+- Cursor-based pagination and cache-version consistency.
+- Deployment using EC2, Nginx, and PM2.
+
+---
 
 ## Future Improvements
 
-- Advanced observability and performance monitoring.
 - Improved upload recovery and retry mechanisms.
+- Advanced observability and performance monitoring.
 - More adaptive streaming optimizations.
 - Automated infrastructure provisioning.
 - Expanded video analytics and processing metrics.
+- Improved background job monitoring.
+- More comprehensive integration and load testing.
 
-## What I Learned
+---
 
-Working on LiveScale has helped me explore:
+## Learning Outcomes
+
+Building LiveScale has helped me explore:
 
 - Backend architecture for media-intensive applications.
 - Multipart uploads and presigned URLs.
@@ -234,15 +540,29 @@ Working on LiveScale has helped me explore:
 - AWS storage and content delivery.
 - Linux server deployment and process management.
 - API performance testing and optimization.
+- Cloud infrastructure and backend system design.
 
 ---
 
 ## Author
 
-**Aditya Yadav**
+<p align="center">
+  <b>Aditya Yadav</b>
+</p>
 
-Backend-focused software developer interested in scalable systems, distributed infrastructure, and cloud engineering.
+<p align="center">
+  Backend-focused software developer interested in scalable systems, distributed infrastructure, and cloud engineering.
+</p>
 
-\<p align="center">   \<a href="[https://github.com/adityayadav176](https://github.com/adityayadav176)">     \<img src="[https://img.shields.io/badge/GitHub-Aditya%20Yadav-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-Aditya%20Yadav-181717?style=for-the-badge\&logo=github)" alt="GitHub" />   \</a>   \<a href="[https://www.linkedin.com/in/aditya-yadav-431675370/](https://www.linkedin.com/in/aditya-yadav-431675370/)">     \<img src="[https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge\&logo=linkedin)" alt="LinkedIn" />   \</a> \</p>
+<p align="center">
+  <a href="https://github.com/adityayadav176">
+    <img src="https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github" alt="GitHub" />
+  </a>
+  <a href="https://www.linkedin.com/in/aditya-yadav-431675370/">
+    <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin" alt="LinkedIn" />
+  </a>
+</p>
 
-\<p align="center">   \<i>Building the infrastructure behind video experiences.\</i> \</p>
+<p align="center">
+  <i>Building the infrastructure behind video experiences.</i>
+</p>
